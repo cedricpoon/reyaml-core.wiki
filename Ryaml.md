@@ -28,6 +28,15 @@ Determine whenever it is a junk line according to the following rules.
 | :-: | :-: | - |
 | * | `boolean` | Is junk line or not |
 
+## Object Attribute
+### `.raw`
+Underlying **immutable** YAML string (i.e. Update `.raw` will *not* alter `Ryaml`).
+
+| Accessibility | |
+| :-: | :-: |
+| Getter | Yes |
+| Setter | No |
+
 ## Object Method
 ### `.countJunkLine({ lineNo })`
 Count number of junk lines (e.g. empty line) in YAML string. Same set of rules from `Ryaml.isJunkLine({ line })` is adopted.
@@ -65,7 +74,7 @@ ry.patch(p => { return p.removeEmptyLine().wipeSingularArray() });
 
 ***
 
-### `toRjson([{ [profile] }])`
+### `.toRjson([{ [profile] }])`
 Convert to `Rjson` object. Additional behaviours can be applied to the conversion procedure by supplying `profile`.
 
 | Parameter | Type | Description | Default Value |
