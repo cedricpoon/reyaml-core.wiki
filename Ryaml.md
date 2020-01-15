@@ -98,5 +98,5 @@ Convert to `Rjson` object. Additional behaviours can be applied to the conversio
 const { Ryaml } = require('reyaml-core');
 const ry = new Ryaml('foo: bar');
 
-ry.toRjson({ profile: 'd3Tree' }).toD3({ profile: 'd3Tree' });
+console.log(ry.toRjson({ profile: 'd3Tree' }).toD3({ profile: 'd3Tree' }));
 ```
