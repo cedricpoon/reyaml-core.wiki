@@ -52,7 +52,7 @@ Count number of junk lines (e.g. empty line) in YAML string. Same set of rules f
 ***
 
 ### `.patch(patcher => patcher)`
-Patch YAML string with given patcher function. The patching behaviour is performed through Regex and string processing, which means YAML string itself will *not* be parsed in the using of this method. Please view [Patch API]() for usage on `patcher`.
+Patch YAML string with given patcher function. The patching behaviour is performed through Regex and string processing, which means YAML string itself will *not* be parsed in the using of this method. Please view [Patch API](./Patch) for usage on `patcher`.
 
 | Parameter | Type | Description | Default Value |
 | :-: | :-: | - | :-: |
