@@ -1,5 +1,5 @@
 # Overview
-`Ryaml` is an **immutable Object** which wraps a **YAML** string as source reference. 
+`Ryaml` is an **immutable class** which wraps a **YAML** string as source reference. 
 
 The main usage of `Ryaml` is to transform the underlying YAML string into `Rjson` using `.toRjson()`, while literal alteration on YAML is also supported via `.patch()`.
 
@@ -15,7 +15,7 @@ Each instantiation should be carried out using `new` operator.
 
 ## Class Method
 ### `Ryaml.isJunkLine({ line })`
-Determine whenever it is a junk line according to the following rules.
+Determine whenever it is a junk line according to the following rules. Junk line is defined as non-informative line.
 - Line with *only* whitespaces
 - Comment
 - Array separator (i.e. `---`)
