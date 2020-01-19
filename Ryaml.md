@@ -93,7 +93,7 @@ Convert to `Rjson` object. Additional behaviours can be applied to the conversio
     - Wrap key pair to 2-liner; and
     - Append key postfix
 
-> **d3Tree** uses the following variables from **config** -> `blockScalarTranslation`, `size.tabSize`, `symbol.keyPostfix`, `wrapKeyPairScalar`, `appendBlockScalar`.
+> **d3Tree** uses the variables from [config](./Config) -> `blockScalarTranslation`, `size.tabSize`, `symbol.keyPostfix`, `wrapKeyPairScalar`, `appendBlockScalar`.
 
 #### Example
 ```js
