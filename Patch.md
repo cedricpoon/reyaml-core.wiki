@@ -8,9 +8,9 @@ Each object methods will return a new `patch(yamlString)` with updated YAML stri
 ### `patch(yamlString)`
 Each instantiation should be carried out using ordinary function call.
 
-| Parameter | Type | Description | Default Value |
-| :-: | :-: | - | :-: |
-| `yamlString` | `string` | YAML in Javascript string | — |
+| Parameter | Type | Description | Default Value | Required
+| :-: | :-: | - | :-: | :-:
+| `yamlString` | `string` | YAML in Javascript string | — | Yes
 
 ## Object Method
 ### `.wrapKeyPair({ tabSize, trailingScalar })`
@@ -26,10 +26,10 @@ foo: _trailingScalar_
   bar
 ```
 
-| Parameter | Type | Description | Default Value |
-| :-: | :-: | - | :-: |
-| `tabSize` | `number` | Size of tab, meant to be soft tab | — |
-| `trailingScalar` | `string` | String appending after key and colon | — |
+| Parameter | Type | Description | Default Value | Required
+| :-: | :-: | - | :-: | :-:
+| `tabSize` | `number` | Size of tab, meant to be soft tab | — | Yes
+| `trailingScalar` | `string` | String appending after key and colon | `""` | No
 
 | Return | Type | Description |
 | :-: | :-: | - |
@@ -57,9 +57,9 @@ Append block scalar to YAML line with key & colon *only*
 foo: _blockScalar_
   bar
 ```
-| Parameter | Type | Description | Default Value |
-| :-: | :-: | - | :-: |
-| `blockScalar` | `string` | Block scalar to be appended | — |
+| Parameter | Type | Description | Default Value | Required
+| :-: | :-: | - | :-: | :-:
+| `blockScalar` | `string` | Block scalar to be appended | — | Yes
 
 | Return | Type | Description |
 | :-: | :-: | - |
@@ -111,9 +111,9 @@ Transform all matching block scalars in `blockScalarMap` into destinating block 
 }
 ```
 
-| Parameter | Type | Description | Default Value |
-| :-: | :-: | - | :-: |
-| `blockScalarMap` | `Object` | Map between transformee and transformer | — |
+| Parameter | Type | Description | Default Value | Required
+| :-: | :-: | - | :-: | :-:
+| `blockScalarMap` | `Object` | Map between transformee and transformer | — | Yes
 
 | Return | Type | Description |
 | :-: | :-: | - |
@@ -141,9 +141,9 @@ foo_postfix_: bar
 lorem_postfix_:
   ipsum
 ```
-| Parameter | Type | Description | Default Value |
-| :-: | :-: | - | :-: |
-| `postfix` | `string` | Postfix for each key | — |
+| Parameter | Type | Description | Default Value | Required
+| :-: | :-: | - | :-: | :-:
+| `postfix` | `string` | Postfix for each key | — | Yes
 
 | Return | Type | Description |
 | :-: | :-: | - |

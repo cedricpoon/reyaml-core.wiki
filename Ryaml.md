@@ -8,10 +8,10 @@ The main usage of `Ryaml` is to transform the underlying YAML string into `Rjson
 ### `new Ryaml(raw[, config])`
 Each instantiation should be carried out using `new` operator.
 
-| Parameter | Type | Description | Default Value |
-| :-: | :-: | - | :-: |
-| `raw` | `string` | YAML in Javascript string | — |
-| `config` | `Object` | Environment configuration | `require('./config.js')` |
+| Parameter | Type | Description | Default Value | Required
+| :-: | :-: | - | :-: | :-:
+| `raw` | `string` | YAML in Javascript string | — | Yes
+| `config` | `Object` | Environment configuration | `require('./config.js')` | No
 
 ## Class Method
 ### `Ryaml.isJunkLine({ line })`
@@ -20,9 +20,9 @@ Determine whenever it is a junk line according to the following rules. Junk line
 - Comment
 - Array separator (i.e. `---`)
 
-| Parameter | Type | Description | Default Value |
-| :-: | :-: | - | :-: |
-| `line` | `string` | YAML line in Javascript string | — |
+| Parameter | Type | Description | Default Value | Required
+| :-: | :-: | - | :-: | :-:
+| `line` | `string` | YAML line in Javascript string | — | Yes
 
 | Return | Type | Description |
 | :-: | :-: | - |
@@ -41,9 +41,9 @@ Underlying **immutable** YAML string (i.e. Update `.raw` will *not* alter `Ryaml
 ### `.countJunkLine({ lineNo })`
 Count number of junk lines (e.g. empty line) in YAML string. Same set of rules from `Ryaml.isJunkLine({ line })` is adopted.
 
-| Parameter | Type | Description | Default Value |
-| :-: | :-: | - | :-: |
-| `lineNo` | `number` | For gettng junk line before given line number | — |
+| Parameter | Type | Description | Default Value | Required
+| :-: | :-: | - | :-: | :-:
+| `lineNo` | `number` | For gettng junk line before given line number | — | Yes
 
 | Return | Type | Description |
 | :-: | :-: | - |
@@ -54,9 +54,9 @@ Count number of junk lines (e.g. empty line) in YAML string. Same set of rules f
 ### `.patch(patcher => patcher)`
 Patch YAML string with given patcher function. The patching behaviour is performed through Regex and string processing, which means YAML string itself will *not* be parsed in the using of this method. Please view [Patch API](./Patch) for usage on `patcher`.
 
-| Parameter | Type | Description | Default Value |
-| :-: | :-: | - | :-: |
-| `patcher` | `Function` | For actual patching the original YAML literal string via string processing. `patcher` should return itself at the end of lambda function | — |
+| Parameter | Type | Description | Default Value | Required
+| :-: | :-: | - | :-: | :-:
+| `patcher` | `Patch` | For actual patching the original YAML literal string via string processing. `patcher` should return itself at the end of lambda function | — | Yes
 
 | Return | Type | Description |
 | :-: | :-: | - |
@@ -77,9 +77,9 @@ ry.patch(p => { return p.removeEmptyLine().wipeSingularArray() });
 ### `.toRjson([{ [profile] }])`
 Convert to `Rjson` object. Additional behaviours can be applied to the conversion procedure by supplying `profile`.
 
-| Parameter | Type | Description | Default Value |
-| :-: | :-: | - | :-: |
-| `profile` | `string` | Profile name for regarding additional behaviours | `default` |
+| Parameter | Type | Description | Default Value | Required
+| :-: | :-: | - | :-: | :-:
+| `profile` | `string` | Profile name for regarding additional behaviours | `"default"` | No
 
 | Return | Type | Description |
 | :-: | :-: | - |
@@ -92,6 +92,8 @@ Convert to `Rjson` object. Additional behaviours can be applied to the conversio
     - Remove singular array; and
     - Wrap key pair to 2-liner; and
     - Append key postfix
+
+> **d3Tree** uses the following variables from **config** -> `blockScalarTranslation`, `size.tabSize`, `symbol.keyPostfix`, `wrapKeyPairScalar`, `appendBlockScalar`.
 
 #### Example
 ```js
