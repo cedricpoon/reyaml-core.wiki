@@ -1,5 +1,5 @@
 # Overview
-`patch(yamlString)` is an **immutable class function** to patch `yamlString` according to its object methods.
+`patch(yamlString)` is an **immutable class function** to patch `yamlString` according to its object methods. This class is used in [`Ryaml.patch()`](https://github.com/cedricpoon/reyaml-core/wiki/Ryaml#patchpatcher--patcher)
 
 Each object methods will return a new `patch(yamlString)` with updated YAML string.
 
