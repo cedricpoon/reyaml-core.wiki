@@ -99,7 +99,7 @@ console.log(
 
 ***
 
-### `.truncate({ lineNo[, level][, siblingSize] })`
+### `.truncate({ lineNo[, level][, siblingSize][, trimMark] })`
 
 > This method uses the following variables from **config** -> `marker`, `markerMap.truncatedUp`, `markerMap.truncatedDown`, `markerMap.truncatedLeft`, `markerMap.truncatedRight`, `symbol.sectionLeft`, `symbol.sectionRight`.
 
@@ -110,6 +110,7 @@ Truncate raw object hierarchy pivoted to object with `lineNo`, vertically by `le
 | `lineNo` | `number` | Pivot to lineNo for trimming | — | Yes |
 | `level` | `number` | Retain N level upwards N level downwards | — | No |
 | `siblingSize` | `number` | Retain N left siblings N right siblings | — | No |
+| `trimMark` | `boolean` | Show marking of regarding trim | `true` | No |
 
 | Return | Type | Description |
 | :-: | :-: | - |
@@ -133,10 +134,14 @@ const { Rjson } = require('reyaml-core');
 
 console.log(
     new Rjson([ 0, 1, 2, 3, 4 ])
-    .truncate({ lineNo: 5, siblingSize: 1 })
+    .truncate({ 
+        lineNo: 5, 
+        siblingSize: 1, 
+        trimMark: false 
+    })
     .raw);
 
-// [ { '*': 'truncatedLeft' }, 1, 2, 3, { '*': 'truncatedRight' } ]
+// [ 1, 2, 3 ]
 ```
 
 ***
@@ -169,16 +174,63 @@ const { Rjson } = require('reyaml-core');
 const rj = new Rjson({ foo: bar });
 
 rj.traverse(t => t
-    .toDeepestTerminal(t.to.MIDDLE)
+    .toDeepestTerminal(t.constructor.to.MIDDLE)
     .then((sourceObj, name, self) => { /* ... */ })
 );
 // or
 rj.traverse(t => { return t
-    .toDeepestTerminal(t.to.MIDDLE)
+    .toDeepestTerminal(t.constructor.to.MIDDLE)
     .then((sourceObj, name, self) => { /* ... */ }));
 });
 ```
 
 ***
 
-(meow)
+### `.modify(modifier => modifier)`
+
+Modify underlying JSON Object. Please view [Modify API](./Modify) for usage on `modifier`.
+
+| Parameter | Type | Description | Default Value | Required
+| :-: | :-: | - | :-: | :-:
+| `modifier` | `Modify` | Modify using `modify()` with clone of raw object. `modifier` should return itself at the end of lambda function | — | Yes
+
+| Return | Type | Description |
+| :-: | :-: | - |
+| * | `Rjson` | Immutable `Rjson` |
+
+#### Example
+```js
+const { Rjson } = require('reyaml-core');
+const rj = new Rjson({ foo: 'bar' });
+
+rj.modify(m => m.prepend({ foo: 'bar' }));
+// or
+rj.modify(m => { return m.prepend({ foo: 'bar' }) });
+```
+
+***
+
+### `.toD3([{ [profile] }])`
+Convert to D3 hierarchical tree object. Additional behaviours can be applied to the conversion procedure by supplying `profile`.
+
+| Parameter | Type | Description | Default Value | Required
+| :-: | :-: | - | :-: | :-:
+| `profile` | `string` | Profile name for regarding additional behaviours | `"default"` | No
+
+| Return | Type | Description |
+| :-: | :-: | - |
+| * | `Rjson` | Immutable `Rjson` with converted JSON Object |
+
+#### Profile
+- `default` - Passthrough without JSON key patching
+- `d3Tree` - Replace trailing `symbol.keyPostfix` in JSON key with empty space length 1
+
+> **d3Tree** uses the variables from [config](./Config) -> `marker`, `markerMap`, `nodeMap`, `symbol.section`, `symbol.keyPostfix`, `size.maxStringSize`.
+
+#### Example
+```js
+const { Ryaml } = require('reyaml-core');
+const ry = new Ryaml('foo: bar');
+
+console.log(ry.toRjson({ profile: 'd3Tree' }).toD3({ profile: 'd3Tree' }));
+```
