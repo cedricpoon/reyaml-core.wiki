@@ -73,7 +73,7 @@ console.log(
 
 ### `.markLine({ lineNo })`
 
-> This method uses the following variables from **config** -> `marker`, `markerMap.highlight`.
+> This method uses the following variables from [config](./Config) -> `marker`, `markerMap.highlight`.
 
 Transform raw object on active YAML line to target marked form.
 
@@ -101,7 +101,7 @@ console.log(
 
 ### `.truncate({ lineNo[, level][, siblingSize][, trimMark] })`
 
-> This method uses the following variables from **config** -> `marker`, `markerMap.truncatedUp`, `markerMap.truncatedDown`, `markerMap.truncatedLeft`, `markerMap.truncatedRight`, `symbol.sectionLeft`, `symbol.sectionRight`.
+> This method uses the following variables from [config](./Config) -> `marker`, `markerMap.truncatedUp`, `markerMap.truncatedDown`, `markerMap.truncatedLeft`, `markerMap.truncatedRight`, `symbol.sectionLeft`, `symbol.sectionRight`.
 
 Truncate raw object hierarchy pivoted to object with `lineNo`, vertically by `level`, horizontally by `siblingSize`.
 
