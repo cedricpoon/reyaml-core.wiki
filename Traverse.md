@@ -15,7 +15,7 @@ Each object methods will return **same** (i.e. `this`) instance of `Traverse` Ob
 ### `traverse(sourceObj)`
 Each instantiation should be carried out using ordinary function call.
 
-| Parameter | Type | Description | Default Value | Required
+| Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
 | `sourceObj` | `Object` | Object to be traversed | — | Yes
 
@@ -75,7 +75,7 @@ Run `then()` on each inodes breadth-wise and run `whenNextLevel()` for each leve
 
 (image)
 
-| Parameter | Type | Description | Default Value | Required
+| Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
 | `direction` | `number (Enum)` | Direction for breadth-wise traverse | `Traverse.from.LEFT_TO_RIGHT` | No
 
@@ -108,7 +108,7 @@ Run `then()` on each inodes containing `obj`, starting from root depth-wise. `ob
 
 (image)
 
-| Parameter | Type | Description | Default Value | Required
+| Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
 | `obj` | `Object` | Each traverse must contain `obj` as children | — | Yes
 
@@ -140,7 +140,7 @@ Run `then()` on the deepest terminal, using `target` to destinate which deepest 
 
 (image)
 
-| Parameter | Type | Description | Default Value | Required
+| Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
 | `target` | `number (Enum)` | if deepest terminal has siblings, determine which to run then() | `Traverse.to.FIRST` | No
 
@@ -171,7 +171,7 @@ Run `then()` on specific line number, with reference to the YAML form of underly
 
 (image)
 
-| Parameter | Type | Description | Default Value | Required
+| Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
 | `lineNo` | `number` | Presented as numeric index of underlying JSON as depth-wise, root as 0 | — | Yes
 
@@ -200,7 +200,7 @@ rj.traverse(t => { return t
 ### `.toObject(obj)`
 Run `then()` on specific object `obj`. `obj` is *called by reference*.
 
-| Parameter | Type | Description | Default Value | Required
+| Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
 | `obj` | `Object` | Specific object to traverse | — | Yes
 
@@ -230,7 +230,7 @@ rj.traverse(t => { return t
 ### `.then(callback)`
 This method acts like `.then()` in `Promise.js`, which will conduct actual traversal constructed by `traverser.toXXX()`, while running `callback` after reaching targeted destination(s). `callback` is structured with the following parameters as `(o, name, self) => { ... }`.
 
-| Parameter | Type | Description | Default Value | Required
+| Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
 | `callback` | `Function` | Callback | — | Yes
 
@@ -250,7 +250,7 @@ This method acts like `.then()` in `Promise.js`, which will conduct actual trave
 ### `.whenNextLevel(callback)`
 Invoked at the end of each traversal level. **Only** can be called by `TraverseEachInodes` (i.e. `.eachInodes()`). `callback` is structured with the following parameters as `(sourceObj, self) => { ... }`.
 
-| Parameter | Type | Description | Default Value | Required
+| Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
 | `callback` | `Function` | Callback | — | Yes
 

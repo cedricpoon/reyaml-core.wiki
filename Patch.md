@@ -8,7 +8,7 @@ Each object methods will return a new `patch(yamlString)` with updated YAML stri
 ### `patch(yamlString)`
 Each instantiation should be carried out using ordinary function call.
 
-| Parameter | Type | Description | Default Value | Required
+| Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
 | `yamlString` | `string` | YAML in Javascript string | — | Yes
 
@@ -26,7 +26,7 @@ foo: _trailingScalar_
   bar
 ```
 
-| Parameter | Type | Description | Default Value | Required
+| Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
 | `tabSize` | `number` | Size of tab, meant to be soft tab | — | Yes
 | `trailingScalar` | `string` | String appending after key and colon | `""` | No
@@ -57,7 +57,7 @@ Append block scalar to YAML line with key & colon *only*
 foo: _blockScalar_
   bar
 ```
-| Parameter | Type | Description | Default Value | Required
+| Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
 | `blockScalar` | `string` | Block scalar to be appended | — | Yes
 
@@ -111,7 +111,7 @@ Transform all matching block scalars in `blockScalarMap` into destinating block 
 }
 ```
 
-| Parameter | Type | Description | Default Value | Required
+| Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
 | `blockScalarMap` | `Object` | Map between transformee and transformer | — | Yes
 
@@ -141,7 +141,7 @@ foo_postfix_: bar
 lorem_postfix_:
   ipsum
 ```
-| Parameter | Type | Description | Default Value | Required
+| Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
 | `postfix` | `string` | Postfix for each key | — | Yes
 

@@ -8,7 +8,7 @@ The main usage of `Rjson` is to transform the underlying JSON Object into D3 Hie
 ### `new Rjson(raw[, config])`
 Each instantiation should be carried out using `new` operator.
 
-| Parameter | Type | Description | Default Value | Required |
+| Parameter | Type | Description | Default | Required |
 | :-: | :-: | - | :-: | :-: |
 | `raw` | `Object` | JSON Object | — | Yes |
 | `config` | `Object` | Immutable Environment configuration | `require('./config.js')` | No |
@@ -43,7 +43,7 @@ Clone underlying JSON Object via stringify-parsing (i.e. `JSON.parse(string)`).
 ### `.insert({ key, insertee })`
 Insert "insertee" inside every "key" in object hierarchy.
 
-| Parameter | Type | Description | Default Value | Required |
+| Parameter | Type | Description | Default | Required |
 | :-: | :-: | - | :-: | :-: |
 | `key` | `string` | Key of keypair in JSON object | — | Yes
 | `insertee` | `Rjson` | Immutable Rjson to be inserted | — | Yes
@@ -77,7 +77,7 @@ console.log(
 
 Transform raw object on active YAML line to target marked form.
 
-| Parameter | Type | Description | Default Value | Required |
+| Parameter | Type | Description | Default | Required |
 | :-: | :-: | - | :-: | :-:
 | `lineNo` | `number` | Active YAML line number for indicating which object in raw object hierarchy to be transformed | — | Yes
 
@@ -105,7 +105,7 @@ console.log(
 
 Truncate raw object hierarchy pivoted to object with `lineNo`, vertically by `level`, horizontally by `siblingSize`.
 
-| Parameter | Type | Description | Default Value | Required |
+| Parameter | Type | Description | Default | Required |
 | :-: | :-: | - | :-: | :-: |
 | `lineNo` | `number` | Pivot to lineNo for trimming | — | Yes |
 | `level` | `number` | Retain N level upwards N level downwards | — | No |
@@ -149,7 +149,7 @@ console.log(
 ### `.traverse(traverser => traverser)`
 Traverse underlying JSON Object. Please view [Traverse API](./Traverse) for usage on `traverser`.
 
-| Parameter | Type | Description | Default Value | Required
+| Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
 | `traverser` | `Traverse` | Traverse using `traverse()` with clone of raw object. `traverser` should return itself at the end of lambda function | — | Yes
 
@@ -180,7 +180,7 @@ rj.traverse(t => { return t
 
 Modify underlying JSON Object. Please view [Modify API](./Modify) for usage on `modifier`.
 
-| Parameter | Type | Description | Default Value | Required
+| Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
 | `modifier` | `Modify` | Modify using `modify()` with clone of raw object. `modifier` should return itself at the end of lambda function | — | Yes
 
@@ -203,7 +203,7 @@ rj.modify(m => { return m.prepend({ foo: 'bar' }) });
 ### `.toD3([{ [profile] }])`
 Convert to D3 hierarchical tree object. Additional behaviours can be applied to the conversion procedure by supplying `profile`.
 
-| Parameter | Type | Description | Default Value | Required
+| Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
 | `profile` | `string` | Profile name for regarding additional behaviours | `"default"` | No
 
