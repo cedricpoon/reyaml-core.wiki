@@ -73,7 +73,7 @@ Raw underlying object.
 ### `.eachInodes([direction])`
 Run `then()` on each inodes breadth-wise and run `whenNextLevel()` for each level advancement
 
-(image)
+![.eachInodes(direction)](./eachInodes.png)
 
 | Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
@@ -106,7 +106,7 @@ rj.traverse(t => { return t
 ### `.eachInodesWithObject(obj)`
 Run `then()` on each inodes containing `obj`, starting from root depth-wise. `obj` is *called by reference*.
 
-(image)
+![.eachInodesWithObject(obj)](./eachInodesWithObject.png)
 
 | Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
@@ -167,7 +167,7 @@ rj.traverse(t => { return t
 ### `.toLineNo(lineNo)`
 Run `then()` on specific line number, with reference to the YAML form of underlying JSON Object.
 
-(image)
+![.toLineNo(lineNo)](./toLineNo.png)
 
 | Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
