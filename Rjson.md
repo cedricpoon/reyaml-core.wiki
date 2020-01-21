@@ -157,16 +157,6 @@ Traverse underlying JSON Object. Please view [Traverse API](./Traverse) for usag
 | :-: | :-: | - |
 | * | `Rjson` | Immutable `Rjson` |
 
-#### `traverser.then(callback)`
-
-This method acts like `.then()` in `Promise.js`, which will conduct actual traversal constructed by `traverser.toXXX()`, while running `callback` after reaching targeted destination(s). `callback` is structured with the following parameters as `(sourceObj, name, self) => { ... }`.
-
-| Parameter | Type | Description |
-| :-: | :-: | - |
-| `sourceObj` | `Object` | Parent object of destinating object |
-| `name` | `string` | Key of destinating object in `sourceObj` |
-| `self` | `Traverse` | Self reference of `traverser` (i.e. equivalent to `this` inside `traverser`) |
-
 
 #### Example
 ```js
