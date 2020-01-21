@@ -136,9 +136,7 @@ rj.traverse(t => { return t
 ***
 
 ### `.toDeepestTerminal([target])`
-Run `then()` on the deepest terminal, using `target` to destinate which deepest terminal in case of multiple leaves.
-
-(image)
+Run `then()` on the deepest terminal, using `target` to destinate which deepest terminal in case of multiple leaves. In case multiple branches with terminals of same level, *first* branch will be traversed.
 
 | Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
