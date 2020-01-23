@@ -38,7 +38,7 @@ Underlying **immutable** YAML string (i.e. Update `.raw` will *not* alter `Ryaml
 | Setter | No |
 
 ## Object Method
-### `.countJunkLine({ lineNo })`
+### `.countJunkLine([{ [lineNo] }])`
 Count number of junk lines (e.g. empty line) in YAML string. Same set of rules from `Ryaml.isJunkLine({ line })` is adopted.
 
 | Parameter | Type | Description | Default | Required
