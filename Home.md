@@ -1,4 +1,5 @@
-![GitHub package.json version](https://img.shields.io/github/package-json/v/cedricpoon/reyaml-core)
+![GitHub wiki version](https://img.shields.io/badge/version-0.3.0-brightgreen)
+![GitHub package.json version](https://img.shields.io/github/package-json/v/cedricpoon/reyaml-core?color=yellow&label=reyaml-core)
 
 Welcome to the Wiki Page 📖 of REyaml-Core.
 
