@@ -43,7 +43,7 @@ Count number of junk lines (e.g. empty line) in YAML string. Same set of rules f
 
 | Parameter | Type | Description | Default | Required
 | :-: | :-: | - | :-: | :-:
-| `lineNo` | `number` | For gettng junk line before given line number | — | Yes
+| `lineNo` | `number` | For getting junk line before given line number, unset to be counting all lines | — | No
 
 | Return | Type | Description |
 | :-: | :-: | - |
