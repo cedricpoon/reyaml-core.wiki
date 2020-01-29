@@ -1,4 +1,4 @@
-![GitHub wiki version](https://img.shields.io/badge/wiki-v0.3.0-brightgreen)
+![GitHub wiki version](https://img.shields.io/badge/wiki-v0.3.0-yellow)
 [![npm version](https://badge.fury.io/js/reyaml-core.svg)](https://www.npmjs.com/package/reyaml-core)
 
 Welcome to the Wiki Page 📖 of REyaml-Core.
